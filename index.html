@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kartik Properties – Buy, Sell & Rent in Pune</title>
+<meta name="description" content="Kartik Properties – Trusted real estate broker in Pimple Saudagar, Pune. Buy, sell or rent commercial, residential & land properties. RERA Registered.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --maroon:#6b1a1a;
+  --maroon-dark:#4a0f0f;
+  --maroon-light:#8b2222;
+  --cream:#f5f0e8;
+  --cream-dark:#ede6d8;
+  --text:#1a1208;
+  --muted:#6b6050;
+  --white:#ffffff;
+  --border:#d9cfc0;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--text);background:var(--cream)}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:100;background:var(--cream);border-bottom:1px solid var(--border);padding:0 6%}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.logo-name{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:0.08em;color:var(--maroon)}
+.logo-sub{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:var(--text);text-decoration:none;font-size:0.82rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--maroon)}
+.nav-cta{background:var(--maroon);color:var(--white);padding:10px 22px;font-size:0.78rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;transition:background .2s}
+.nav-cta:hover{background:var(--maroon-dark)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{width:24px;height:2px;background:var(--maroon);display:block}
+
+/* MOBILE NAV */
+.nav-mobile{display:none;flex-direction:column;background:var(--cream);border-top:1px solid var(--border);padding:16px 6% 24px;position:fixed;top:68px;left:0;right:0;z-index:99}
+.nav-mobile.open{display:flex}
+.nav-mobile a{color:var(--text);text-decoration:none;padding:12px 0;border-bottom:1px solid var(--border);font-size:0.9rem;font-weight:500;letter-spacing:0.04em;text-transform:uppercase}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--cream);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:100px 6% 60px;position:relative;overflow:hidden}
+.hero-eyebrow{font-size:0.72rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--maroon);margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:10px}
+.hero-eyebrow::before{content:'';width:32px;height:2px;background:var(--maroon)}
+.hero-brand{font-family:'Bebas Neue',sans-serif;font-size:clamp(5rem,14vw,13rem);line-height:0.88;letter-spacing:0.04em;color:var(--text);margin-bottom:12px}
+.hero-brand span{color:var(--maroon)}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.4rem,3vw,2.4rem);line-height:1.1;letter-spacing:0.08em;color:var(--muted);max-width:800px;margin-bottom:28px;font-weight:400}
+.hero h1 span{color:var(--maroon)}
+.hero-desc{font-size:1rem;color:var(--muted);max-width:480px;line-height:1.75;margin-bottom:40px;font-weight:400}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.btn-primary{background:var(--maroon);color:var(--white);padding:15px 36px;font-size:0.82rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;transition:background .2s;display:inline-block}
+.btn-primary:hover{background:var(--maroon-dark)}
+.btn-secondary{border:1.5px solid var(--maroon);color:var(--maroon);padding:14px 36px;font-size:0.82rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;transition:all .2s;display:inline-block}
+.btn-secondary:hover{background:var(--maroon);color:var(--white)}
+
+/* HERO STATS STRIP */
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-top:64px;width:100%}
+.stat-item{padding:28px 20px;border-right:1px solid var(--border);position:relative}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4.5rem);color:var(--maroon);line-height:1;letter-spacing:0.02em}
+.stat-label{font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-top:4px;font-weight:600}
+
+/* TICKER */
+.ticker-wrap{background:var(--maroon);overflow:hidden;padding:12px 0;border-top:2px solid var(--maroon-dark)}
+.ticker{display:flex;width:max-content;animation:ticker 28s linear infinite}
+.ticker-item{font-family:'Bebas Neue',sans-serif;font-size:0.95rem;letter-spacing:0.14em;color:var(--white);padding:0 32px;opacity:0.9;white-space:nowrap}
+.ticker-item::after{content:'◆';margin-left:32px;opacity:0.5}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:80px 6%}
+.section-eyebrow{font-size:0.7rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--maroon);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.section-eyebrow::before{content:'';width:24px;height:2px;background:var(--maroon)}
+.section-title{font-family:'DM Serif Display',serif;font-size:clamp(2rem,4vw,3.2rem);color:var(--text);margin-bottom:14px;line-height:1.15}
+.section-sub{color:var(--muted);font-size:0.95rem;line-height:1.75;max-width:500px}
+.section-header{margin-bottom:52px}
+
+/* SERVICES */
+.services{background:var(--cream-dark)}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.service-card{background:var(--cream-dark);padding:40px 32px;transition:background .3s}
+.service-card:hover{background:var(--maroon);color:var(--white)}
+.service-card:hover .service-card-title{color:var(--white)}
+.service-card:hover .service-card-text{color:rgba(255,255,255,0.75)}
+.service-card:hover .s-icon{background:rgba(255,255,255,0.15);color:var(--white)}
+.s-icon{width:48px;height:48px;background:rgba(107,26,26,0.1);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:22px;transition:all .3s}
+.service-card-title{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--text);margin-bottom:10px;transition:color .3s}
+.service-card-text{font-size:0.875rem;color:var(--muted);line-height:1.7;transition:color .3s}
+
+/* IMAGE BANNER */
+.img-banner{display:grid;grid-template-columns:1fr 1fr;height:340px}
+.img-banner-item{position:relative;overflow:hidden}
+.img-banner-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.img-banner-item:hover img{transform:scale(1.04)}
+.img-banner-caption{position:absolute;bottom:0;left:0;right:0;padding:20px 24px;background:linear-gradient(transparent,rgba(74,15,15,0.85));color:var(--white)}
+.img-banner-caption h3{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:0.06em;margin-bottom:4px}
+.img-banner-caption p{font-size:0.78rem;opacity:0.8;letter-spacing:0.04em}
+
+/* WHY US */
+.why{background:var(--maroon)}
+.why .section-eyebrow{color:rgba(255,255,255,0.5)}
+.why .section-eyebrow::before{background:rgba(255,255,255,0.4)}
+.why .section-title{color:var(--white)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.15);margin-top:52px;border:1px solid rgba(255,255,255,0.15)}
+.why-item{padding:36px 28px;background:var(--maroon);text-align:center}
+.why-num{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:var(--white);line-height:1;letter-spacing:0.02em}
+.why-item h4{color:rgba(255,255,255,0.9);font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;margin:10px 0 8px;font-weight:600}
+.why-item p{color:rgba(255,255,255,0.5);font-size:0.82rem;line-height:1.65}
+
+/* TESTIMONIALS */
+.testimonials{background:var(--cream)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.testi-card{border:1px solid var(--border);padding:32px;background:var(--white)}
+.stars{color:var(--maroon);font-size:0.9rem;letter-spacing:3px;margin-bottom:16px}
+.testi-text{color:var(--text);font-size:0.9rem;line-height:1.75;margin-bottom:20px;font-style:italic}
+.testi-divider{width:32px;height:2px;background:var(--maroon);margin-bottom:14px}
+.testi-author{font-weight:700;font-size:0.85rem;color:var(--text);text-transform:uppercase;letter-spacing:0.06em}
+.testi-role{font-size:0.78rem;color:var(--muted);margin-top:3px}
+
+/* CONTACT */
+.contact{background:var(--cream-dark)}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.contact-info h3{font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--text);margin-bottom:28px}
+.info-item{display:flex;gap:16px;margin-bottom:24px;align-items:flex-start;padding-bottom:24px;border-bottom:1px solid var(--border)}
+.info-item:last-of-type{border-bottom:none}
+.info-label{font-size:0.68rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--maroon);margin-bottom:4px}
+.info-item p,.info-item a{font-size:0.88rem;color:var(--muted);text-decoration:none;line-height:1.6}
+.info-item a:hover{color:var(--maroon)}
+.rera-tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--maroon);color:var(--maroon);padding:8px 14px;font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-top:8px}
+
+/* FORM */
+.contact-form{background:var(--maroon);padding:40px}
+.contact-form h3{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--white);margin-bottom:28px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:0.68rem;font-weight:700;color:rgba(255,255,255,0.6);margin-bottom:6px;letter-spacing:0.12em;text-transform:uppercase}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);padding:13px 14px;color:var(--white);font-size:0.88rem;font-family:'Inter',sans-serif;outline:none;transition:border .2s;-webkit-appearance:none}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,0.3)}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:rgba(255,255,255,0.6)}
+.form-group select option{background:var(--maroon-dark);color:var(--white)}
+.form-group textarea{resize:vertical;min-height:90px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.btn-submit{width:100%;background:var(--white);color:var(--maroon);border:none;padding:15px;font-weight:800;font-size:0.82rem;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:background .2s;margin-top:6px;font-family:'Inter',sans-serif}
+.btn-submit:hover{background:var(--cream)}
+
+/* MAP */
+.map-section{padding:0;background:var(--cream-dark)}
+.map-cta-wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:32px 6%;border-bottom:1px solid var(--border)}
+.map-label{font-size:0.7rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--maroon);margin-bottom:6px}
+.map-address{font-size:0.92rem;color:var(--muted);line-height:1.6}
+.map-open-btn{background:var(--maroon);color:var(--white);padding:12px 24px;font-size:0.78rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background .2s}
+.map-open-btn:hover{background:var(--maroon-dark)}
+.map-img-wrap{position:relative;height:340px;overflow:hidden}
+.map-bg-img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.7)}
+.map-img-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.map-pin-btn{display:flex;align-items:center;gap:10px;background:var(--white);color:var(--maroon);padding:14px 28px;font-size:0.85rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;transition:all .2s;box-shadow:0 4px 20px rgba(0,0,0,0.3)}
+.map-pin-btn:hover{background:var(--maroon);color:var(--white)}
+
+/* FOOTER */
+footer{background:var(--maroon-dark);color:rgba(255,255,255,0.65);padding:48px 6% 24px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:40px}
+.footer-name{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:0.08em;color:var(--white)}
+.footer-brand p{font-size:0.85rem;line-height:1.75;margin-top:10px;max-width:260px}
+footer h4{color:rgba(255,255,255,0.4);font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:18px;font-weight:700}
+footer ul{list-style:none}
+footer ul li{margin-bottom:10px}
+footer ul a{color:rgba(255,255,255,0.65);text-decoration:none;font-size:0.85rem;transition:color .2s}
+footer ul a:hover{color:var(--white)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:0.75rem;letter-spacing:0.04em}
+
+/* WA FLOAT */
+.wa-float{position:fixed;bottom:28px;right:28px;width:56px;height:56px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.4);z-index:200;text-decoration:none;transition:transform .2s}
+.wa-float:hover{transform:scale(1.1)}
+.wa-float svg{width:28px;height:28px;fill:white}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(20px);transition:all .55s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .service-grid{grid-template-columns:1fr 1fr}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .stats-strip{grid-template-columns:1fr 1fr}
+  .stat-item:nth-child(2){border-right:none}
+}
+@media(max-width:640px){
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  nav{padding:0 4%}
+  .nav-inner{height:58px}
+  .hero{padding:80px 5% 48px;min-height:100svh}
+  .hero-brand{font-size:clamp(3.8rem,18vw,6rem);line-height:0.9}
+  .hero h1{font-size:clamp(1rem,4.5vw,1.4rem);letter-spacing:0.05em}
+  .hero-desc{font-size:0.9rem;max-width:100%}
+  .hero-btns{flex-direction:column;width:100%}
+  .btn-primary,.btn-secondary{width:100%;text-align:center;padding:16px 20px;font-size:0.85rem}
+  .stats-strip{grid-template-columns:1fr 1fr;margin-top:40px}
+  .stat-item{padding:20px 12px}
+  .stat-item:nth-child(2){border-right:none}
+  .stat-item:nth-child(3){border-top:1px solid var(--border)}
+  .stat-item:nth-child(4){border-top:1px solid var(--border);border-right:none}
+  .stat-num{font-size:2.4rem}
+  .stat-label{font-size:0.62rem}
+  section{padding:56px 5%}
+  .section-title{font-size:clamp(1.6rem,6vw,2.2rem)}
+  .section-header{margin-bottom:36px}
+  .service-grid{grid-template-columns:1fr}
+  .service-card{padding:28px 22px}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .why-item{padding:24px 16px}
+  .why-num{font-size:2.6rem}
+  .why-item h4{font-size:0.7rem}
+  .why-item p{font-size:0.78rem}
+  .testi-grid{grid-template-columns:1fr}
+  .testi-card{padding:24px}
+  .contact-wrap{grid-template-columns:1fr;gap:32px}
+  .form-row{grid-template-columns:1fr}
+  .contact-form{padding:28px 20px}
+  .contact-info h3{font-size:1.4rem}
+  .info-item p,.info-item a{font-size:0.85rem}
+  .img-banner{grid-template-columns:1fr;height:auto}
+  .img-banner-item{height:200px}
+  .map-img-wrap{height:240px}
+  .footer-grid{grid-template-columns:1fr;gap:32px}
+  footer{padding:40px 5% 20px}
+  .footer-name{font-size:1.4rem}
+  .footer-bottom{flex-direction:column;gap:6px;font-size:0.7rem}
+  .wa-float{bottom:20px;right:16px;width:52px;height:52px}
+  .ticker-item{font-size:0.85rem;padding:0 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-name">Kartik Properties</div>
+      <div class="logo-sub">Real Estate · Pune</div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="tel:9730701555" class="nav-cta">Call Now</a>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="nav-mobile" id="mobileNav">
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#testimonials" onclick="toggleMenu()">Reviews</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="tel:9730701555" onclick="toggleMenu()" style="color:var(--maroon);font-weight:700">📞 9730701555</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- SVG Cityscape -->
+  <svg style="position:absolute;bottom:0;right:0;width:55%;max-width:700px;opacity:0.13;pointer-events:none" viewBox="0 0 700 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Tall office tower -->
+    <rect x="480" y="60" width="80" height="320" fill="#6b1a1a"/>
+    <rect x="490" y="70" width="14" height="20" fill="white" opacity=".6"/>
+    <rect x="510" y="70" width="14" height="20" fill="white" opacity=".6"/>
+    <rect x="530" y="70" width="14" height="20" fill="white" opacity=".6"/>
+    <rect x="490" y="100" width="14" height="20" fill="white" opacity=".4"/>
+    <rect x="510" y="100" width="14" height="20" fill="white" opacity=".6"/>
+    <rect x="530" y="100" width="14" height="20" fill="white" opacity=".3"/>
+    <rect x="490" y="130" width="14" height="20" fill="white" opacity=".5"/>
+    <rect x="510" y="130" width="14" height="20" fill="white" opacity=".3"/>
+    <rect x="530" y="130" width="14" height="20" fill="white" opacity=".6"/>
+    <rect x="490" y="160" width="14" height="20" fill="white" opacity=".6"/>
+    <rect x="510" y="160" width="14" height="20" fill="white" opacity=".5"/>
+    <rect x="530" y="160" width="14" height="20" fill="white" opacity=".4"/>
+    <rect x="490" y="190" width="14" height="20" fill="white" opacity=".3"/>
+    <rect x="510" y="190" width="14" height="20" fill="white" opacity=".6"/>
+    <rect x="530" y="190" width="14" height="20" fill="white" opacity=".5"/>
+    <rect x="490" y="220" width="14" height="20" fill="white" opacity=".6"/>
+    <rect x="510" y="220" width="14" height="20" fill="white" opacity=".4"/>
+    <rect x="530" y="220" width="14" height="20" fill="white" opacity=".3"/>
+    <rect x="515" y="40" width="10" height="24" fill="#6b1a1a"/>
+    <!-- Mid building -->
+    <rect x="580" y="140" width="70" height="240" fill="#6b1a1a"/>
+    <rect x="590" y="155" width="12" height="18" fill="white" opacity=".5"/>
+    <rect x="608" y="155" width="12" height="18" fill="white" opacity=".3"/>
+    <rect x="626" y="155" width="12" height="18" fill="white" opacity=".6"/>
+    <rect x="590" y="182" width="12" height="18" fill="white" opacity=".4"/>
+    <rect x="608" y="182" width="12" height="18" fill="white" opacity=".6"/>
+    <rect x="626" y="182" width="12" height="18" fill="white" opacity=".5"/>
+    <rect x="590" y="209" width="12" height="18" fill="white" opacity=".6"/>
+    <rect x="608" y="209" width="12" height="18" fill="white" opacity=".3"/>
+    <rect x="626" y="209" width="12" height="18" fill="white" opacity=".4"/>
+    <rect x="590" y="236" width="12" height="18" fill="white" opacity=".5"/>
+    <rect x="608" y="236" width="12" height="18" fill="white" opacity=".6"/>
+    <rect x="626" y="236" width="12" height="18" fill="white" opacity=".3"/>
+    <!-- House -->
+    <rect x="360" y="220" width="100" height="160" fill="#6b1a1a"/>
+    <polygon points="360,220 460,220 410,160" fill="#4a0f0f"/>
+    <rect x="390" y="290" width="40" height="50" fill="#4a0f0f"/>
+    <rect x="370" y="240" width="25" height="25" fill="white" opacity=".5"/>
+    <rect x="415" y="240" width="25" height="25" fill="white" opacity=".5"/>
+    <!-- Small building left -->
+    <rect x="280" y="260" width="60" height="120" fill="#6b1a1a"/>
+    <rect x="288" y="272" width="12" height="14" fill="white" opacity=".4"/>
+    <rect x="306" y="272" width="12" height="14" fill="white" opacity=".6"/>
+    <rect x="324" y="272" width="12" height="14" fill="white" opacity=".3"/>
+    <rect x="288" y="295" width="12" height="14" fill="white" opacity=".5"/>
+    <rect x="306" y="295" width="12" height="14" fill="white" opacity=".3"/>
+    <!-- Ground -->
+    <rect x="0" y="378" width="700" height="2" fill="#6b1a1a"/>
+  </svg>
+
+  <div class="hero-eyebrow">RERA Registered · Pimple Saudagar, Pune</div>
+  <div class="hero-brand">Kartik<br><span>Properties</span></div>
+  <h1>Pune's Trusted <span>Property</span> Experts.</h1>
+  <p class="hero-desc">Buy, sell or rent residential, commercial and land properties with a broker that knows Pune inside out.</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-primary">Enquire Now →</a>
+    <a href="https://wa.me/919730701555?text=Hi%2C%20I%20found%20you%20on%20your%20website.%20I%27m%20looking%20for%20a%20property." target="_blank" class="btn-secondary">💬 WhatsApp Us</a>
+  </div>
+  <div class="stats-strip">
+    <div class="stat-item">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Properties Closed</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">10+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">4.3★</div>
+      <div class="stat-label">Google Rating</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">RERA</div>
+      <div class="stat-label">Registered Agent</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item">Buy · Sell · Rent</span>
+    <span class="ticker-item">Residential Properties</span>
+    <span class="ticker-item">Commercial Spaces</span>
+    <span class="ticker-item">Land & Plots</span>
+    <span class="ticker-item">RERA No. A52100046564</span>
+    <span class="ticker-item">Pimple Saudagar · Wakad · Pimpri</span>
+    <span class="ticker-item">Home Loan Assistance</span>
+    <span class="ticker-item">Property Documentation</span>
+    <span class="ticker-item">Buy · Sell · Rent</span>
+    <span class="ticker-item">Residential Properties</span>
+    <span class="ticker-item">Commercial Spaces</span>
+    <span class="ticker-item">Land & Plots</span>
+    <span class="ticker-item">RERA No. A52100046564</span>
+    <span class="ticker-item">Pimple Saudagar · Wakad · Pimpri</span>
+    <span class="ticker-item">Home Loan Assistance</span>
+    <span class="ticker-item">Property Documentation</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">What We Do</div>
+    <div class="section-title">Complete Real<br>Estate Services</div>
+  </div>
+  <div class="service-grid">
+    <div class="service-card reveal">
+      <div class="s-icon">🏡</div>
+      <div class="service-card-title">Residential Properties</div>
+      <p class="service-card-text">1, 2 & 3 BHK flats, houses and row houses. Buy or rent your ideal home across Pune's top localities.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="s-icon">🏢</div>
+      <div class="service-card-title">Commercial Spaces</div>
+      <p class="service-card-text">Shops, offices, showrooms and warehouses. Prime commercial locations in Pimpri-Chinchwad.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="s-icon">🌳</div>
+      <div class="service-card-title">Land & Plots</div>
+      <p class="service-card-text">NA plots, agricultural land and development plots at strategic locations with clear, verified titles.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="s-icon">📋</div>
+      <div class="service-card-title">Property Documentation</div>
+      <p class="service-card-text">Sale deeds, agreements and all legal paperwork handled end-to-end. Zero hassle transactions.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="s-icon">💼</div>
+      <div class="service-card-title">Investment Advisory</div>
+      <p class="service-card-text">Expert guidance on the best localities and property types for maximum returns in Pune.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="s-icon">🏦</div>
+      <div class="service-card-title">Home Loan Assistance</div>
+      <p class="service-card-text">We connect you with leading banks and NBFCs for quick approvals at competitive rates.</p>
+    </div>
+  </div>
+</section>
+
+<!-- IMAGE BANNER -->
+<div class="img-banner">
+  <div class="img-banner-item">
+    <img src="istockphoto-2185474370-612x612.jpg" alt="Property handover" loading="lazy">
+    <div class="img-banner-caption">
+      <h3>Keys to Your Dream Home</h3>
+      <p>Trusted handover process, every time</p>
+    </div>
+  </div>
+  <div class="img-banner-item">
+    <img src="istockphoto-2207002297-612x612.jpg" alt="Property documentation" loading="lazy">
+    <div class="img-banner-caption">
+      <h3>Paperwork Done Right</h3>
+      <p>End-to-end documentation support</p>
+    </div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<section class="why" id="about">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Why Choose Us</div>
+    <div class="section-title">Pune's Most Trusted<br>Property Partner</div>
+  </div>
+  <div class="why-grid">
+    <div class="why-item reveal">
+      <div class="why-num">10+</div>
+      <h4>Years in Business</h4>
+      <p>Deep local knowledge of Pimple Saudagar, Wakad and Pimpri-Chinchwad.</p>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">RERA</div>
+      <h4>Registered Agent</h4>
+      <p>No. A52100046564 — legally compliant, transparent transactions.</p>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">500+</div>
+      <h4>Deals Closed</h4>
+      <p>Buyers, sellers and tenants successfully matched across Pune.</p>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">4.3★</div>
+      <h4>Google Rated</h4>
+      <p>Consistently high-rated by clients. Integrity is our foundation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Client Stories</div>
+    <div class="section-title">What Our Clients Say</div>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Kartik Properties helped us find the perfect 2 BHK in Pimple Saudagar within our budget. The entire process was smooth and transparent. Highly recommended!"</p>
+      <div class="testi-divider"></div>
+      <div class="testi-author">Rahul Sharma</div>
+      <div class="testi-role">Home Buyer, Pimple Saudagar</div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"We rented out our commercial shop within 3 weeks. Professional team, zero hassle, and all documentation was handled properly."</p>
+      <div class="testi-divider"></div>
+      <div class="testi-author">Sunita Patil</div>
+      <div class="testi-role">Property Owner, Pimpri</div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★☆</div>
+      <p class="testi-text">"They understood our requirement for an NA plot and showed us the right options. The investment has turned out to be excellent. Would use again."</p>
+      <div class="testi-divider"></div>
+      <div class="testi-author">Amit Joshi</div>
+      <div class="testi-role">Investor, Wakad</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Get In Touch</div>
+    <div class="section-title">Let's Find Your<br>Property</div>
+  </div>
+  <div class="contact-wrap">
+    <div class="contact-info reveal">
+      <div class="info-item">
+        <div>
+          <div class="info-label">Office Address</div>
+          <p>Sai Vision, Shop No. 122, Kate Vasti,<br>Pimple Saudagar, Pimpri-Chinchwad,<br>Maharashtra – 411027</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div>
+          <div class="info-label">Phone / WhatsApp</div>
+          <a href="tel:9730701555">9730701555</a><br>
+          <a href="tel:09156355596">091563 55596</a>
+        </div>
+      </div>
+      <div class="info-item">
+        <div>
+          <div class="info-label">Email</div>
+          <a href="mailto:kartikproperties555@gmail.com">kartikproperties555@gmail.com</a>
+        </div>
+      </div>
+      <div class="info-item">
+        <div>
+          <div class="info-label">Working Hours</div>
+          <p>Mon – Sat: 10:00 AM – 8:00 PM<br>Sunday: By Appointment</p>
+        </div>
+      </div>
+      <div class="rera-tag">🛡 RERA Reg. No. A52100046564</div>
+      <a href="https://maps.google.com/?q=Sai+Vision+Shop+122+Pimple+Saudagar+Pune+411027" target="_blank" style="display:flex;align-items:center;gap:12px;margin-top:24px;padding:16px 20px;border:1px solid var(--border);background:var(--white);text-decoration:none;transition:border-color .2s" onmouseover="this.style.borderColor='var(--maroon)'" onmouseout="this.style.borderColor='var(--border)'">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6b1a1a" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        <div>
+          <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--maroon)">Get Directions</div>
+          <div style="font-size:0.8rem;color:var(--muted);margin-top:2px">Sai Vision Shop 122, Pimple Saudagar</div>
+        </div>
+        <svg style="margin-left:auto" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b1a1a" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="contact-form reveal">
+      <h3>Send an Enquiry</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your name" id="fname">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="9XXXXXXXXX" id="fphone">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email (optional)</label>
+        <input type="email" placeholder="you@email.com" id="femail">
+      </div>
+      <div class="form-group">
+        <label>I'm looking to…</label>
+        <select id="ftype">
+          <option value="">Select</option>
+          <option>Buy a Property</option>
+          <option>Sell my Property</option>
+          <option>Rent a Property</option>
+          <option>List my Property for Rent</option>
+          <option>Investment Advice</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Property Type</label>
+        <select id="fptype">
+          <option value="">Select</option>
+          <option>Residential (Flat/House)</option>
+          <option>Commercial (Shop/Office)</option>
+          <option>Land / Plot</option>
+          <option>Any / Not Sure</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Budget / Locality / Message</label>
+        <textarea placeholder="Tell us what you're looking for…" id="fmsg"></textarea>
+      </div>
+      <button class="btn-submit" onclick="submitEnquiry()">Send via WhatsApp →</button>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="map-section">
+  <div class="map-cta-wrap">
+    <div>
+      <div class="map-label">📍 Find Us Here</div>
+      <div class="map-address">Sai Vision, Shop No. 122, Kate Vasti,<br>Pimple Saudagar, Pune – 411027</div>
+    </div>
+    <a href="https://share.google/MpcRsqMEbzWki5Mfz" target="_blank" rel="noopener" class="map-open-btn">Open in Google Maps →</a>
+  </div>
+  <div class="map-img-wrap">
+    <img src="360_F_300103505_oBLUa4dEG8mFdP60givbyNdoy7aHFmuu.jpg" alt="Office area" class="map-bg-img">
+    <div class="map-img-overlay">
+      <a href="https://share.google/MpcRsqMEbzWki5Mfz" target="_blank" rel="noopener" class="map-pin-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Get Directions
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-name">Kartik Properties</div>
+      <p>Your trusted real estate partner in Pimple Saudagar, Pune. Helping families and businesses find the right property since 2015.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:9730701555">📞 9730701555</a></li>
+        <li><a href="https://wa.me/919730701555">💬 WhatsApp</a></li>
+        <li><a href="mailto:kartikproperties555@gmail.com">✉️ Email</a></li>
+        <li style="color:rgba(255,255,255,0.35);font-size:0.82rem;margin-top:10px;line-height:1.6">Shop 122, Sai Vision<br>Pimple Saudagar – 411027</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Kartik Properties · RERA No. A52100046564</span>
+    <span>Pimple Saudagar, Pune</span>
+  </div>
+</footer>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/919730701555?text=Hi%2C%20I%20found%20you%20on%20your%20website.%20I%27m%20looking%20for%20a%20property." class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+function toggleMenu(){document.getElementById('mobileNav').classList.toggle('open')}
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+function submitEnquiry(){
+  const name=document.getElementById('fname').value.trim();
+  const phone=document.getElementById('fphone').value.trim();
+  const intent=document.getElementById('ftype').value;
+  const ptype=document.getElementById('fptype').value;
+  const msg=document.getElementById('fmsg').value.trim();
+  if(!name||!phone){alert('Please enter your name and phone number.');return;}
+  const text=`*New Enquiry from Website*\n\nName: ${name}\nPhone: ${phone}\nLooking to: ${intent}\nProperty Type: ${ptype}\nMessage: ${msg||'Not specified'}`;
+  window.open('https://wa.me/919730701555?text='+encodeURIComponent(text),'_blank');
+}
+</script>
+</body>
+</html>
